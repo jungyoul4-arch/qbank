@@ -2,8 +2,8 @@
 -- 정율사관학원 문제은행 엔진 — Cloudflare D1 스키마
 -- ============================================================
 
-PRAGMA journal_mode = WAL;
-PRAGMA foreign_keys = ON;
+-- D1은 WAL 모드 기본 + foreign_keys는 D1에서 자동 활성화
+-- PRAGMA 제거 (D1 로컬 환경에서 SQLITE_AUTH 오류 발생)
 
 -- 1. teachers (선생님)
 CREATE TABLE IF NOT EXISTS teachers (
