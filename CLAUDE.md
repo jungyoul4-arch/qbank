@@ -841,4 +841,7 @@ App
 
 ## 주의사항 (실수 노트)
 <!-- 실수 발생 시 여기에 누적 기록 -->
-아직 없음
+
+- pdf-service renderer.ts의 `waitUntil`을 `networkidle0`으로 설정하면 로컬 환경에서 타임아웃 발생 → `domcontentloaded`로 변경해야 함 (외부 리소스 없는 HTML에서는 networkidle0 불필요)
+- exam-engine 모듈(services/exam-engine/)과 routes/exam.ts는 Phase 2에서 별도 구현 필요 — Phase 1 완료만으로는 자동 출제 API 사용 불가
+- index.ts에 새 라우트 추가 시 import + app.route() 등록 둘 다 필요 (하나만 하면 404)

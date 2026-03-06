@@ -9,6 +9,7 @@ import tagRoutes from "./routes/tags";
 import passageRoutes from "./routes/passages";
 import questionRoutes from "./routes/questions";
 import worksheetRoutes from "./routes/worksheets";
+import examRoutes from "./routes/exam";
 
 const app = new Hono<Env>();
 
@@ -23,6 +24,7 @@ app.route("/api/units", unitRoutes);
 app.route("/api/tags", tagRoutes);
 app.route("/api/passages", passageRoutes);
 app.route("/api/questions", questionRoutes);
+app.route("/api/exam", examRoutes);
 app.route("/api/worksheets", worksheetRoutes);
 
 // 헬스 체크

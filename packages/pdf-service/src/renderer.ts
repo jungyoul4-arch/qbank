@@ -26,7 +26,7 @@ export async function renderPdf(
   const page = await b.newPage();
 
   try {
-    await page.setContent(html, { waitUntil: "networkidle0" });
+    await page.setContent(html, { waitUntil: "domcontentloaded", timeout: 15000 });
 
     const fmt = options?.format ?? "A4";
     const pdfOptions: Parameters<typeof page.pdf>[0] = {
