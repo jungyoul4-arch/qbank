@@ -1,0 +1,17 @@
+{
+  "name": "qbank",
+  "private": true,
+  "packageManager": "pnpm@9.15.4",
+  "scripts": {
+    "dev:backend": "turbo run dev --filter=@qbank/backend",
+    "dev:frontend": "turbo run dev --filter=@qbank/frontend",
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "test": "turbo run test"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.0",
+    "typescript": "^5.7.0"
+  }
+}

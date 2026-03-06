@@ -1,0 +1,21 @@
+{
+  "name": "@qbank/backend",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "build": "wrangler deploy --dry-run --outdir=dist",
+    "test": "vitest run",
+    "db:migrate": "wrangler d1 execute qbank-db --local --file=src/db/schema.sql",
+    "db:seed": "wrangler d1 execute qbank-db --local --file=src/db/seed.sql"
+  },
+  "dependencies": {
+    "hono": "^4.6.0",
+    "@qbank/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241218.0",
+    "wrangler": "^3.99.0",
+    "vitest": "^2.1.0",
+    "typescript": "^5.7.0"
+  }
+}
