@@ -839,6 +839,53 @@ App
 
 ---
 
+## 진행 상황
+
+### 완료된 작업 (PART 1~9)
+
+**Phase 1: 기반 구축 — 전체 완료**
+- Step 1-1: 프로젝트 초기화 (monorepo, pnpm, turbo)
+- Step 1-2: DB 스키마 (schema.sql 10개 테이블 + 트리거)
+- Step 1-3: 백엔드 앱 뼈대 + 인증 (Hono, JWT, bcryptjs)
+- Step 1-4: 프론트엔드 뼈대 + 로그인
+- Step 1-5: 문제집 CRUD (routes/workbooks, services/workbook.service)
+- Step 1-6: 단원 관리 (routes/units, services/unit.service, 3단계 트리)
+- Step 1-7: 태그 + 지문 관리
+- Step 1-8: 문제 등록 (개별 + 일괄, R2 이미지)
+
+**Phase 2: 출제 엔진 — 백엔드 완료**
+- Step 2-1: 출제 엔진 핵심 로직 (services/exam-engine/ 6개 파일)
+  - auto-generate: 9단계 자동 출제 알고리즘
+  - replace: 문제 교체 추천 (동일 조건 대체)
+  - scoring: 8가지 점수 기준 (unit+40, difficulty+30, type+15, tag+15 등)
+- Step 2-5: 시험지 CRUD + PDF 엔드포인트
+
+**Phase 3: PDF 서비스 — 완료**
+- Step 3-1: pdf-service (Fastify + Puppeteer, 3종 HTML 템플릿)
+
+**PART 9: E2E 테스트 — 전체 통과**
+- 시나리오 1: 관리자 로그인 → 문제집 등록 (3/3 통과)
+- 시나리오 2: 단원 + 문제 등록 (3/3 통과)
+- 시나리오 3: 자동 출제 → 문제 교체 → 시험지 저장 → PDF 3종 (4/4 통과)
+
+### 미완료 작업
+
+**Phase 2 프론트엔드:**
+- Step 2-2: 자동 출제 UI (ExamAutoPage, DifficultySlider 등)
+- Step 2-3: 수동 선택 UI (ExamManualPage, CartPanel 등)
+- Step 2-4: 시험지 편집기 (WorksheetEditorPage, DnD, 커스텀 주석)
+- Step 2-6: 대시보드
+
+**Phase 3 나머지:**
+- Step 3-2: 검색 연동 (Typesense)
+- Step 3-3: 벡터 검색 (Vectorize)
+- Step 3-4: 관리자 기능 마무리 (TeacherManagePage 등)
+
+**공유 타입 패키지 (@qbank/shared):**
+- models.ts, api.ts, constants.ts, exam-engine.ts 아직 미작성 (index.ts만 존재)
+
+---
+
 ## 주의사항 (실수 노트)
 <!-- 실수 발생 시 여기에 누적 기록 -->
 
