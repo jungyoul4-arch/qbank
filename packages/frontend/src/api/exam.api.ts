@@ -52,7 +52,17 @@ export type ReplaceInput = {
   count?: number;
 };
 
-export function replaceQuestion(input: ReplaceInput): Promise<{ candidates: GeneratedItem[] }> {
+export type ReplaceCandidate = {
+  question_id: number;
+  unit_id: number;
+  difficulty_teacher: number;
+  question_type: string;
+  content_text: string | null;
+  content_image_key: string | null;
+  score: number;
+};
+
+export function replaceQuestion(input: ReplaceInput): Promise<{ replacements: ReplaceCandidate[] }> {
   return api("/exam/replace-question", {
     method: "POST",
     body: JSON.stringify(input),

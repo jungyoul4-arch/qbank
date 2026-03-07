@@ -23,7 +23,7 @@ import {
   type WorksheetItem,
   type WorksheetItemInput,
 } from "../api/worksheets.api";
-import { replaceQuestion, type GeneratedItem } from "../api/exam.api";
+import { replaceQuestion, type ReplaceCandidate } from "../api/exam.api";
 import { useAuthStore } from "../stores/authStore";
 
 const typeLabels: Record<string, string> = {
@@ -63,7 +63,7 @@ export default function WorksheetEditorPage() {
 
   // Replace panel
   const [replaceIndex, setReplaceIndex] = useState<number | null>(null);
-  const [replaceCandidates, setReplaceCandidates] = useState<GeneratedItem[]>([]);
+  const [replaceCandidates, setReplaceCandidates] = useState<ReplaceCandidate[]>([]);
   const [replaceLoading, setReplaceLoading] = useState(false);
 
   // DnD sensors
@@ -177,7 +177,7 @@ export default function WorksheetEditorPage() {
         sub_subject: worksheet.sub_subject,
         count: 5,
       });
-      setReplaceCandidates(result.candidates);
+      setReplaceCandidates(result.replacements);
     } catch {
       setReplaceCandidates([]);
     } finally {
@@ -185,7 +185,7 @@ export default function WorksheetEditorPage() {
     }
   };
 
-  const confirmReplace = (index: number, candidate: GeneratedItem) => {
+  const confirmReplace = (index: number, candidate: ReplaceCandidate) => {
     if (!worksheet) return;
     const items = [...worksheet.items];
     items[index] = {
@@ -193,12 +193,8 @@ export default function WorksheetEditorPage() {
       question_id: candidate.question_id,
       content_text: candidate.content_text,
       content_image_key: candidate.content_image_key,
-      answer: candidate.answer,
-      solution_text: candidate.solution_text,
-      solution_image_key: candidate.solution_image_key,
       difficulty_teacher: candidate.difficulty_teacher,
       question_type: candidate.question_type,
-      unit_name: candidate.unit_name,
     };
     setWorksheet({ ...worksheet, items });
     setReplaceIndex(null);
@@ -352,8 +348,8 @@ type SortableItemCardProps = {
   teacherName?: string;
   isReplacing: boolean;
   replaceLoading: boolean;
-  replaceCandidates: GeneratedItem[];
-  onConfirmReplace: (candidate: GeneratedItem) => void;
+  replaceCandidates: ReplaceCandidate[];
+  onConfirmReplace: (candidate: ReplaceCandidate) => void;
   onCancelReplace: () => void;
 };
 
@@ -516,8 +512,7 @@ function SortableItemCard({
                     </p>
                     <div className="flex items-center gap-2 mt-0.5">
                       <span className="text-[10px] text-yellow-500">{"★".repeat(c.difficulty_teacher)}</span>
-                      <span className="text-[10px] text-gray-400">{c.unit_name}</span>
-                      <span className="text-[10px] text-gray-400">{c.workbook_title}</span>
+                      <span className="text-[10px] text-gray-400">난이도 {c.difficulty_teacher}</span>
                     </div>
                   </div>
                   <button
