@@ -878,13 +878,15 @@ App
 - 시드 파일 위치: `packages/backend/src/db/seed-*.sql`
 - 사용법: `pnpm run db:reset` (DB 삭제 → 스키마 → 시드 전체 적용 + 검증)
 
-### 미완료 작업
+**Phase 2 프론트엔드 — 전체 완료 (F-1~F-5)**
+- F-1: 단원 관리 (UnitTreeSelect 공통 컴포넌트 + UnitManagePage)
+- F-2: 문제 관리 (QuestionListPage + QuestionFormPage + BulkUploadPage + QuestionCard + PreviewModal)
+- F-3: 자동 출제 UI (ExamAutoPage + DifficultySlider, 스펙 7.2.1 전체)
+- F-4: 수동 선택 UI (ExamManualPage + CartPanel, 좌60% 검색 + 우40% 장바구니)
+- F-5: 편집기 보강 (@dnd-kit DnD, 교체 추천, 프리셋 주석 6종, 현황 바)
+- API 클라이언트: units/questions/exam/tags 4개 추가
 
-**Phase 2 프론트엔드:**
-- Step 2-2: 자동 출제 UI (ExamAutoPage, DifficultySlider 등)
-- Step 2-3: 수동 선택 UI (ExamManualPage, CartPanel 등)
-- Step 2-4: 시험지 편집기 (WorksheetEditorPage, DnD, 커스텀 주석)
-- Step 2-6: 대시보드
+### 미완료 작업
 
 **Phase 3 나머지:**
 - Step 3-2: 검색 연동 (Typesense)
