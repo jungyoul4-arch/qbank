@@ -7,6 +7,12 @@ import DashboardPage from "./pages/DashboardPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import WorkbookListPage from "./pages/admin/WorkbookListPage";
 import WorkbookFormPage from "./pages/admin/WorkbookFormPage";
+import UnitManagePage from "./pages/admin/UnitManagePage";
+import QuestionListPage from "./pages/admin/QuestionListPage";
+import QuestionFormPage from "./pages/admin/QuestionFormPage";
+import QuestionBulkUploadPage from "./pages/admin/QuestionBulkUploadPage";
+import ExamAutoPage from "./pages/ExamAutoPage";
+import ExamManualPage from "./pages/ExamManualPage";
 import WorksheetListPage from "./pages/WorksheetListPage";
 import WorksheetEditorPage from "./pages/WorksheetEditorPage";
 
@@ -75,11 +81,18 @@ export default function App() {
           }
         >
           <Route index element={<DashboardPage />} />
+          <Route path="exam/auto" element={<ExamAutoPage />} />
+          <Route path="exam/manual" element={<ExamManualPage />} />
           <Route path="worksheets" element={<WorksheetListPage />} />
           <Route path="worksheet/edit/:id" element={<WorksheetEditorPage />} />
           <Route path="admin/workbooks" element={<WorkbookListPage />} />
           <Route path="admin/workbooks/new" element={<WorkbookFormPage />} />
           <Route path="admin/workbooks/:id/edit" element={<WorkbookFormPage />} />
+          <Route path="admin/questions" element={<QuestionListPage />} />
+          <Route path="admin/questions/new" element={<QuestionFormPage />} />
+          <Route path="admin/questions/:id/edit" element={<QuestionFormPage />} />
+          <Route path="admin/questions/bulk" element={<QuestionBulkUploadPage />} />
+          <Route path="admin/units" element={<UnitManagePage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
